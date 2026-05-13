@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document Quiz Builder</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Mini Project</p>
+        <h1>สร้างแบบทดสอบจากไฟล์เอกสารในโฟลเดอร์เดียว</h1>
+        <p class="hero-copy">
+          รองรับการอ่านไฟล์ <strong>.docx</strong> และ <strong>.pdf</strong> แบบเต็มรูปแบบ
+          พร้อมรองรับ <strong>.doc</strong> แบบ best-effort และสรุปคะแนนหลังทำข้อสอบเสร็จ
+        </p>
+      </section>
+
+      <section class="control-card">
+        <div class="control-grid">
+          <label class="field">
+            <span>Document Folder</span>
+            <input id="folderInput" type="text" placeholder="ใส่ path ของโฟลเดอร์เอกสาร" />
+          </label>
+
+          <label class="field field-small">
+            <span>จำนวนข้อ</span>
+            <input id="questionCountInput" type="number" min="1" max="20" value="5" />
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="generateButton" class="primary-button" type="button">สร้างข้อสอบ</button>
+        </div>
+
+        <div id="statusBox" class="status-box hidden"></div>
+      </section>
+
+      <section id="sourceCard" class="panel-card hidden">
+        <div class="section-heading">
+          <h2>สรุปไฟล์ที่ใช้</h2>
+          <p>ตรวจสอบว่าไฟล์ไหนอ่านได้ และไฟล์ไหนควรแปลงเป็น `.docx`</p>
+        </div>
+        <div id="sourceList" class="source-list"></div>
+      </section>
+
+      <section id="quizCard" class="panel-card hidden">
+        <div class="section-heading">
+          <h2>แบบทดสอบ</h2>
+          <p>เลือกคำตอบที่ถูกต้องที่สุดจาก 4 ตัวเลือก</p>
+        </div>
+        <form id="quizForm" class="quiz-list"></form>
+        <div class="button-row">
+          <button id="submitQuizButton" class="secondary-button" type="button">ตรวจคำตอบ</button>
+        </div>
+      </section>
+
+      <section id="resultCard" class="panel-card hidden">
+        <div class="section-heading">
+          <h2>ผลลัพธ์</h2>
+          <p id="scoreHeadline" class="score-headline"></p>
+        </div>
+        <p id="scoreSummary" class="score-summary"></p>
+        <div id="resultList" class="result-list"></div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
